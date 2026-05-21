@@ -1,0 +1,46 @@
+code: ba-assistant
+name: "BA Assistant"
+description: "Business analysis workflows for discovery, fit-gap analysis, and requirements definition"
+version: "0.1.0"
+default_selected: false
+
+ba_artifacts:
+  prompt: "Where should BA Assistant artifacts be stored?"
+  default: "docs/ba-assistant"
+  result: "{project-root}/{value}"
+
+ba_domain:
+  prompt: "Which business domain should the BA Assistant focus on first?"
+  scope: user
+  default: "cross-functional business analysis"
+  result: "{value}"
+
+ba_delivery_model:
+  prompt: "What delivery model best describes the work?"
+  scope: user
+  default: "implementation"
+  result: "{value}"
+  single-select:
+    - value: "implementation"
+      label: "New implementation"
+    - value: "rollout"
+      label: "Rollout or adoption"
+    - value: "upgrade"
+      label: "Upgrade or migration"
+    - value: "optimization"
+      label: "Process optimization"
+
+directories:
+  - "{ba_artifacts}"
+
+agents:
+  - code: bmad-agent-ba-assistant
+    name: Nora
+    title: BA Assistant
+    icon: "BA"
+    team: business-analysis
+    description: "Business analysis assistant who clarifies scope, maps current-state operations, challenges assumptions, and turns business intent into implementation-ready requirements."
+
+post-install-notes: |
+  BA Assistant installed.
+  Start with bmad-help, then run BA Discovery before fit-gap or requirements work.

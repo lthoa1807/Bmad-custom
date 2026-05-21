@@ -1,0 +1,6 @@
+module,skill,display-name,menu-code,description,action,args,phase,preceded-by,followed-by,required,output-location,outputs
+BA Assistant,_meta,,,,,,,,,false,https://docs.bmad-method.org/llms.txt,
+BA Assistant,bmad-agent-ba-assistant,BA Assistant,BA,Consult with a business analyst on scope process requirements fit-gap decisions and implementation tradeoffs.,write,,anytime,,,false,ba_artifacts,analysis notes
+BA Assistant,bmad-ba-discovery,BA Discovery,BD,Discover business context stakeholders processes pain points controls data and reporting needs with traceable step records.,,,1-discovery,,,true,ba_artifacts,business discovery brief and discovery step records
+BA Assistant,bmad-ba-fit-gap,BA Fit Gap,BF,Compare business needs against standard capabilities and classify gaps risks decisions and change impacts with traceable step records.,,,2-fit-gap,bmad-ba-discovery,,true,ba_artifacts,fit-gap matrix and fit-gap step records
+BA Assistant,bmad-ba-requirements,BA Requirements,BR,Convert discovery and fit-gap findings into implementation-ready requirements acceptance criteria and traceability with step records.,,,3-requirements,bmad-ba-fit-gap,,true,ba_artifacts,requirements pack and requirements step records
